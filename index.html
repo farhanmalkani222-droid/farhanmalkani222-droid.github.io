@@ -7,15 +7,15 @@
 <meta property="og:description" content="Software developer in Mumbai. Business software, accounting automation, WhatsApp bots and websites.">
 <title>Farhan Malkani</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Farhan Malkani, software developer in Mumbai. Business software that takes the typing out of work: order systems, Tally automation, invoice reading, WhatsApp bots and websites.">
+<meta name="description" content="Farhan Malkani, software developer in Mumbai. Business automation, accounting integrations, web apps, WhatsApp bots and websites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
 /* layout: a graph-paper page (the engineer's ruled ground) under one idea - messy business input in, clean records out.
-   Hero = name + a live demo of a WhatsApp order turning into an order, a mill PO and a Tally entry.
-   Then case studies (problem / built / result), client work, how I work (a real 5-step sequence), experience, toolbox, contact.
-   Portfolio v8, 23-11-2026. */
+   Hero = name + a "running now" board of the systems in use.
+   Then all work side by side (the business system links to its own case-study page), how I work, experience, toolbox, contact.
+   Portfolio v9, 01-12-2026: the home page names no industry; every project card opens its own page (tools/make_projects.py). */
 :root{
   --bg:oklch(99.2% .003 230);
   --bg-2:oklch(97.2% .009 225);
@@ -124,39 +124,24 @@ a{color:inherit}
 .demo-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--rule);background:var(--bg-2)}
 .dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--rule)}
 .demo-top .t{font:500 .72rem/1 var(--font-mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
-.pause{min-height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--ink-2);
-  font:500 .68rem/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-.pause:hover{border-color:var(--accent);color:var(--ink)}
-.demo-body{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:0}
-.msg{padding:18px;border-right:1px solid var(--rule);background:
-  radial-gradient(circle at 1px 1px,var(--grid) 1px,transparent 0) 0 0/14px 14px}
-.who{display:flex;align-items:center;gap:8px;font-size:.72rem;color:var(--muted);margin-bottom:10px}
-.who i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,oklch(75% .13 150),oklch(62% .15 165));display:grid;place-items:center;
-  font:700 .6rem/1 var(--font-body);font-style:normal;color:#fff}
-.bubble{background:var(--surface);border:1px solid var(--rule);border-radius:4px 16px 16px 16px;padding:12px 14px;box-shadow:var(--shadow);
-  font:400 .82rem/1.55 var(--font-mono);color:var(--ink)}
-.bubble span{display:block;border-radius:5px;padding:0 4px;margin-inline:-4px;transition:background-color .35s}
-.bubble span.on{background:var(--hl)}
-.bubble .time{display:block;text-align:right;font-size:.66rem;color:var(--muted);margin-top:4px}
-.out{padding:18px;display:grid;gap:14px;align-content:start;min-width:0}
-.out .h{font:500 .7rem/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
-.tbl{width:100%;border-collapse:collapse;font-size:.8rem}
-.tbl th{font:500 .66rem/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 6px 8px;border-bottom:1px solid var(--rule)}
-.tbl td{padding:7px 6px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;white-space:nowrap}
-.tbl th:nth-child(n+2),.tbl td:nth-child(n+2){text-align:right}
-.tbl tr.row{transition:opacity .45s var(--ease),transform .45s var(--ease)}
-.tbl tr.row.hide{opacity:0;transform:translateX(10px)}
-.tbl tfoot td{border-bottom:0;font-weight:600;padding-top:9px}
-.chips{display:grid;gap:8px}
-.chip{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;border:1px solid var(--rule);font-size:.8rem;color:var(--muted);
-  background:var(--bg-2);transition:all .45s var(--ease)}
-.chip .ck{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--rule);display:grid;place-items:center;flex:none;transition:all .4s}
-.chip .ck svg{width:10px;height:10px;stroke:#fff;stroke-width:2.6;fill:none;opacity:0;transition:opacity .3s}
-.chip b{font-weight:600;color:var(--ink-2)}
-.chip.on{background:var(--ok-soft);border-color:color-mix(in oklab,var(--ok) 35%,transparent);color:var(--ink-2)}
-.chip.on .ck{background:var(--ok);border-color:var(--ok)}
-.chip.on .ck svg{opacity:1}
-.chip.on b{color:var(--ink)}
+/* the "running now" board: every row is a system in real use, no industry named */
+.board{display:grid}
+.brow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:15px 18px;border-bottom:1px solid var(--rule);
+  text-decoration:none;color:inherit;transition:background-color .3s}
+.brow:last-child{border-bottom:0}
+a.brow:hover{background:var(--bg-2)}
+.brow .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);
+  border:1px solid color-mix(in oklab,var(--accent) 20%,transparent)}
+.brow .ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.brow b{display:block;font-weight:600;font-size:var(--fs-sm)}
+.brow small{display:block;font:400 .74rem/1.45 var(--font-mono);color:var(--muted);margin-top:2px}
+.brow .live{white-space:nowrap}
+
+/* the case-study link on the main project */
+.more{display:inline-flex;align-items:center;gap:10px;justify-self:start;font-weight:600;font-size:var(--fs-sm);color:var(--accent);text-decoration:none;
+  padding-block:6px;border-bottom:1.5px solid color-mix(in oklab,var(--accent) 35%,transparent);transition:border-color .3s,gap .3s var(--ease)}
+.more:hover{border-color:var(--accent);gap:14px}
+.more svg{width:16px;height:16px;flex:none}
 
 /* sections */
 .sec{padding-block:clamp(80px,10vw,136px)}
@@ -205,15 +190,15 @@ a{color:inherit}
 .tick{width:20px;height:20px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin-top:1px;box-shadow:0 0 0 4px var(--ok-soft)}
 .tick svg{width:11px;height:11px;stroke:#fff;stroke-width:2.6;fill:none}
 
-/* invoice reader (case 2) */
-.reader{padding:16px 18px;font:400 .76rem/1.7 var(--font-mono)}
-.reader .r{display:grid;grid-template-columns:1.1fr .8fr .6fr .6fr .8fr;gap:8px;white-space:nowrap}
-.reader .r span:nth-child(n+3){text-align:right}
-.reader .hd{color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:4px;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase}
-.reader .tot{border-top:1px solid var(--rule);margin-top:6px;padding-top:6px;font-weight:600}
-.verdict{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--ok-soft);color:var(--ink);font-family:var(--font-body);font-size:.8rem}
-.verdict .tick{flex:none}
-
+/* work grid: every card opens its project page; Hawa Pro spans the row */
+.wcard.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;padding:16px}
+.wcard .live-shot{aspect-ratio:auto;padding:clamp(14px,2vw,24px);border:1px solid var(--rule);
+  background:linear-gradient(160deg,color-mix(in oklab,var(--accent) 9%,var(--bg-2)),color-mix(in oklab,var(--accent-2) 7%,var(--bg-2)))}
+.wcard .live-shot .frame{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-sm);box-shadow:var(--shadow-lg);overflow:hidden}
+.wcard.wide .tx{padding:8px 12px}
+.wcard.wide h3{font-size:var(--fs-h3)}
+.wcard .go{display:inline-flex;align-items:center;gap:8px;margin-top:4px;font-weight:600;font-size:var(--fs-sm);color:var(--accent)}
+.wcard:hover .go .arrow{transform:translateX(4px)}
 /* client work */
 .work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .wcard{display:flex;flex-direction:column;gap:18px;padding:16px 16px 22px;background:var(--surface);border:1px solid var(--rule);border-radius:calc(var(--r) + 2px);
@@ -294,15 +279,15 @@ a{color:inherit}
 }
 @media (max-width:46rem){
   .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  .demo-body{grid-template-columns:minmax(0,1fr)}
-  .msg{border-right:0;border-bottom:1px solid var(--rule)}
   .work,.tools,.steps5{grid-template-columns:minmax(0,1fr)}
+  .wcard.wide{grid-template-columns:minmax(0,1fr)}
+  .brow{grid-template-columns:36px minmax(0,1fr);padding-inline:14px}
+  .brow .live{grid-column:2}
   .s5,.s5 + .s5{padding-left:0}.s5 + .s5::before{left:0}
   .job{grid-template-columns:minmax(0,1fr);gap:8px}
   .pbr div{grid-template-columns:minmax(0,1fr);gap:4px}
   .stats{grid-template-columns:minmax(0,1fr)}
   .stat{border-left:0;padding-left:0;border-top:1px solid var(--rule)}
-  .reader{font-size:.66rem}
   .cta .btn{flex:1 1 100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
@@ -340,40 +325,34 @@ a{color:inherit}
         <p class="facts rise d5"><span><b>BSc IT</b> · Wilson College</span><span><b>Python</b> · Django</span><span><b>Mumbai</b>, India</span></p>
       </div>
 
-      <div class="demo rise d3" aria-label="Demo data: a customer's WhatsApp paper order filled into an order, the mill's bill matched to it, and both bills booked in Tally">
-        <div class="demo-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">WhatsApp order → Tally, no retyping</span><button class="pause" type="button" id="pause" aria-pressed="false">Pause</button></div>
-        <div class="demo-body">
-          <div class="msg">
-            <p class="who"><i aria-hidden="true">SP</i>Shree Packaging · WhatsApp</p>
-            <p class="bubble" id="bubble">
-              <span>Need kraft paper rolls</span>
-              <span>23 inch × 3 rolls</span>
-              <span>27 inch × 2 rolls</span>
-              <span>36 inch × 4 rolls</span>
-              <span>42 inch × 3 rolls</span>
-              <span>Rate 35.50 per kg</span>
-              <span>Deliver to Vapi plant</span>
-              <em class="time">10:42</em>
-            </p>
+      <div class="demo rise d3" aria-label="Software I built that is in use now">
+        <div class="demo-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">Running now</span><span class="t">Built and run by me</span></div>
+        <div class="board">
+          <a class="brow" href="hawa-pro.html">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 13h8M8 16.5h5"/></svg></span>
+            <span><b>Hawa Pro</b><small>Orders, supplier invoices, Tally entries, collections</small></span>
+            <span class="live"><span class="pulse" aria-hidden="true"></span>Daily use</span>
+          </a>
+          <div class="brow">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span>
+            <span><b>Invoice reader</b><small>Reads supplier PDFs from e-mail, every 15 minutes</small></span>
+            <span class="live"><span class="pulse" aria-hidden="true"></span>Running</span>
           </div>
-          <div class="out">
-            <p class="h"><span>Order · ready to check</span><span>demo data</span></p>
-            <table class="tbl" aria-label="The order the message became">
-              <thead><tr><th>Roll size</th><th>Rolls</th><th>Rate / kg</th></tr></thead>
-              <tbody>
-                <tr class="row"><td>23 inch</td><td>3</td><td>₹35.50</td></tr>
-                <tr class="row"><td>27 inch</td><td>2</td><td>₹35.50</td></tr>
-                <tr class="row"><td>36 inch</td><td>4</td><td>₹35.50</td></tr>
-                <tr class="row"><td>42 inch</td><td>3</td><td>₹35.50</td></tr>
-              </tbody>
-              <tfoot><tr><td>Total</td><td id="total">12</td><td></td></tr></tfoot>
-            </table>
-            <div class="chips">
-              <p class="chip on"><span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3"/></svg></span><span><b>Order filled in</b>, staff check and save</span></p>
-              <p class="chip on"><span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3"/></svg></span><span><b>Mill's bill read</b> and matched to the order</span></p>
-              <p class="chip on"><span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3"/></svg></span><span><b>Booked in Tally</b>, purchase and sales bills</span></p>
-            </div>
+          <div class="brow">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10.5h8"/></svg></span>
+            <span><b>RozgarBot</b><small>WhatsApp job bot for job-seekers</small></span>
+            <span class="live"><span class="pulse" aria-hidden="true"></span>Running</span>
           </div>
+          <div class="brow">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span>
+            <span><b>Sales reminders</b><small>Each salesperson's calls for the morning</small></span>
+            <span class="live"><span class="pulse" aria-hidden="true"></span>Running</span>
+          </div>
+          <a class="brow" href="#work">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span>
+            <span><b>Client websites and tools</b><small>Events, exports, recruitment, wellness</small></span>
+            <span class="live"><span class="pulse" aria-hidden="true"></span>Live</span>
+          </a>
         </div>
       </div>
     </div>
@@ -383,7 +362,7 @@ a{color:inherit}
     <div class="wrap">
       <div class="stats">
         <div class="stat"><b class="num grad">400+</b><span>bills a week booked into Tally without typing</span></div>
-        <div class="stat"><b class="num grad">30+</b><span>paper mills' invoice layouts read automatically</span></div>
+        <div class="stat"><b class="num grad">30+</b><span>suppliers' invoice layouts read automatically</span></div>
         <div class="stat"><b class="num grad">3,500+</b><span>automated tests behind the main system</span></div>
         <div class="stat"><b class="num grad">4</b><span>client websites and tools built</span></div>
       </div>
@@ -395,107 +374,47 @@ a{color:inherit}
       <div class="sec-head">
         <p class="eyebrow">Selected work</p>
         <h2>Software people use every working day.</h2>
-        <p>Most of it replaces a job someone did by hand. Each project below says what the problem was, what I built and what changed.</p>
+        <p>Business systems, websites and tools. Open any project to see what the client needed and how we built it together.</p>
       </div>
-
-      <div class="cases">
-        <article class="case">
-          <div class="case-text">
-            <p class="eyebrow">Main project · in daily use</p>
-            <h3>The order-to-Tally system for a paper trader</h3>
-            <p class="one">One system takes an order from a customer's message to the mill, reads the mill's bill when it comes back, books both sides in Tally and tracks the payment.</p>
-            <dl class="pbr">
-              <div><dt>Problem</dt><dd>Orders arrived as WhatsApp messages, bills as PDFs from 30+ mills, and staff typed all of it into Tally by hand.</dd></div>
-              <div><dt>Built</dt><dd>A Django order system, mill POs sent as PDFs, an invoice reader, an office agent that books purchase and sales bills, and a due list by payment terms.</dd></div>
-              <div><dt>Result</dt><dd><b>400+ bills a week</b> now go into Tally without typing, used daily across two offices, with <b>3,500+ tests</b> run before every change.</dd></div>
-            </dl>
-            <ul class="tags"><li>Python</li><li>Django</li><li>TallyPrime XML</li><li>TDL</li><li>Linux</li></ul>
-          </div>
-          <div class="visual">
-            <div class="frame run" aria-label="One mill bill going through the system, demo data">
-              <p class="h"><span>One mill bill</span><span>demo data</span></p>
-              <div class="step"><span class="tm">09:31</span><span><b>Mail picked up</b><small>Invoice and reel list, 2 PDFs</small></span><span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3"/></svg></span></div>
-              <div class="step"><span class="tm">09:31</span><span><b>Bill read</b><small>12 reels · 4 sizes · 10,181 kg</small></span><span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3"/></svg></span></div>
-              <div class="step"><span class="tm">09:31</span><span><b>Totals checked</b><small>Reels add up to the printed total</small></span><span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3"/></svg></span></div>
-              <div class="step"><span class="tm">09:32</span><span><b>Filled on the order</b><small>PO 105 · 4 of 4 sizes</small></span><span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3"/></svg></span></div>
+      <div class="work">
+        <a class="wcard wide" href="hawa-pro.html">
+          <div class="shot live-shot">
+            <div class="frame run" aria-label="One supplier invoice going through Hawa Pro, demo data">
+              <p class="h"><span>One supplier invoice</span><span>demo data</span></p>
+              <div class="step"><span class="tm">09:31</span><span><b>Mail picked up</b><small>Invoice and packing list, 2 PDFs</small></span><span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3"/></svg></span></div>
+              <div class="step"><span class="tm">09:31</span><span><b>Invoice read</b><small>4 lines · 10,181 kg</small></span><span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3"/></svg></span></div>
+              <div class="step"><span class="tm">09:32</span><span><b>Filled on the order</b><small>PO 105 · 4 of 4 lines matched</small></span><span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3"/></svg></span></div>
               <div class="step"><span class="tm">09:33</span><span><b>Booked in Tally</b><small>Purchase and its sales bill</small></span><span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3"/></svg></span></div>
             </div>
           </div>
-        </article>
-
-        <article class="case flip">
-          <div class="case-text">
-            <p class="eyebrow">Engine · Python</p>
-            <h3>An invoice reader that checks its own work</h3>
-            <p class="one">Every paper mill prints its bill differently. This engine reads them all and fills each bill onto the right order.</p>
-            <dl class="pbr">
-              <div><dt>Problem</dt><dd>One parser per mill broke quietly whenever a mill changed its layout, and bills were filled short without anyone seeing.</dd></div>
-              <div><dt>Built</dt><dd>One engine that reads by labels, columns and totals. A reading is used only when it adds up to the bill's printed total. Odd PDFs go to a local AI model on the firm's own server, and its answer must pass the same check.</dd></div>
-              <div><dt>Result</dt><dd>Before launch it re-read <b>every bill since June</b> and made <b>no wrong fill</b>. It now runs every 15 minutes on its own.</dd></div>
-            </dl>
-            <ul class="tags"><li>Python</li><li>PDF parsing</li><li>Tesseract OCR</li><li>Ollama</li><li>Gmail API</li></ul>
-          </div>
-          <div class="visual">
-            <div class="frame reader" aria-label="A mill bill as the engine reads it, demo data">
-              <div class="r hd"><span>Size</span><span>Grade</span><span>Reels</span><span>GSM</span><span>Kg</span></div>
-              <div class="r"><span>27.00"</span><span>22 BF</span><span>2</span><span>180</span><span>787</span></div>
-              <div class="r"><span>30.25"</span><span>22 BF</span><span>1</span><span>180</span><span>482</span></div>
-              <div class="r"><span>34.00"</span><span>20 BF</span><span>3</span><span>140</span><span>1,343</span></div>
-              <div class="r"><span>46.00"</span><span>18 BF</span><span>1</span><span>120</span><span>626</span></div>
-              <div class="r tot"><span>Total</span><span></span><span>7</span><span></span><span>3,238</span></div>
-              <p class="verdict"><span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3"/></svg></span>Matches the printed 3,238 kg, so it is filled on the order</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="case">
-          <div class="case-text">
-            <p class="eyebrow">Feature · Django</p>
-            <h3>Collections that follow each party's terms</h3>
-            <p class="one">A due list that knows when each bill is really due, and a one-page statement of only that party's own bills.</p>
-            <dl class="pbr">
-              <div><dt>Problem</dt><dd>Payment follow-ups were done from memory and long Tally reports, so overdue bills were easy to miss.</dd></div>
-              <div><dt>Built</dt><dd>A due list read from Tally every two hours, with each party's own payment terms, and statements and payment advices ready to send.</dd></div>
-              <div><dt>Result</dt><dd>Staff see who owes what today, and send a clean statement instead of a ledger dump.</dd></div>
-            </dl>
-            <ul class="tags"><li>Django</li><li>Tally data</li><li>PDF</li></ul>
-          </div>
-          <div class="visual">
-            <div class="frame"><img src="img/demo_due_statement.jpg" alt="A payment-due statement listing bills past their payment day and bills not yet due, with demo data" width="820" height="548" loading="lazy"></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec band" id="clients">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Client work</p>
-        <h2>Websites and tools for small businesses.</h2>
-        <p>From the first sketch to hosting and the changes after launch.</p>
-      </div>
-      <div class="work">
-        <a class="wcard" href="https://gocreativebyiqra.com" target="_blank" rel="noopener">
-          <div class="shot"><img src="img/gocreative.jpg" alt="Go Creative events page with a bookable surfing experience" width="1200" height="750" loading="lazy"></div>
-          <div class="tx"><p class="k">Website · live</p><h3>Go Creative <span class="arrow" aria-hidden="true">↗</span></h3>
-            <p>A craft-workshop studio. Every event the owner adds goes live with booking and payment.</p></div>
+          <div class="tx"><p class="k">Web app · in daily use · hghawa.org</p><h3>Hawa Pro</h3>
+            <p>The order and accounting system a trading firm runs on: orders, supplier invoices, Tally bills and payments, used every day in two offices.</p>
+            <span class="go">View project <span class="arrow" aria-hidden="true">→</span></span></div>
         </a>
-        <article class="wcard">
+        <a class="wcard" href="go-creative.html">
+          <div class="shot"><img src="img/gocreative.jpg" alt="Go Creative events page with a bookable surfing experience" width="1200" height="750" loading="lazy"></div>
+          <div class="tx"><p class="k">Website · live</p><h3>Go Creative</h3>
+            <p>A craft-workshop studio. Every event the owner adds goes live with booking and payment.</p>
+            <span class="go">View project <span class="arrow" aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="wcard" href="al-arfan.html">
           <div class="shot"><img src="img/alarfan.jpg" alt="Al Arfan Global Exports home page" width="1200" height="750" loading="lazy"></div>
           <div class="tx"><p class="k">Website · Django</p><h3>Al Arfan Global Exports</h3>
-            <p>An agri exporter to the Gulf. The site runs in ten languages, and the owner edits any text with one click.</p></div>
-        </article>
-        <article class="wcard">
+            <p>An agri exporter. The site runs in ten languages, and the owner edits any text with one click.</p>
+            <span class="go">View project <span class="arrow" aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="wcard" href="ims-hub.html">
           <div class="shot"><img src="img/imshub.jpg" alt="IMS Hub turning a typed job order into hiring posters" width="1200" height="750" loading="lazy"></div>
           <div class="tx"><p class="k">Tool · Flask and local AI</p><h3>IMS Hub</h3>
-            <p>For a recruitment agency. A typed job order comes back as ready hiring posters, with a searchable CV database behind it.</p></div>
-        </article>
-        <article class="wcard">
+            <p>For a recruitment agency. A typed job order comes back as ready hiring posts, with a searchable CV database behind it.</p>
+            <span class="go">View project <span class="arrow" aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="wcard" href="daily-kalonji.html">
           <div class="shot"><img src="img/dailykalonji.jpg" alt="Daily Kalonji landing page with the oil bottle" width="1200" height="750" loading="lazy"></div>
-          <div class="tx"><p class="k">Landing page</p><h3>Daily Kalonji</h3>
-            <p>A black seed oil brand's landing page that sends buyers to its existing store.</p></div>
-        </article>
+          <div class="tx"><p class="k">Website</p><h3>Daily Kalonji</h3>
+            <p>A black seed oil brand's website that sends buyers straight to its existing store.</p>
+            <span class="go">View project <span class="arrow" aria-hidden="true">→</span></span></div>
+        </a>
       </div>
       <div class="bots">
         <div class="bot"><div class="top"><h3>RozgarBot</h3><span class="live"><span class="pulse" aria-hidden="true"></span>Running</span></div>
@@ -508,7 +427,7 @@ a{color:inherit}
     </div>
   </section>
 
-  <section class="sec" id="process">
+  <section class="sec band" id="process">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">How I work</p>
@@ -525,7 +444,7 @@ a{color:inherit}
     </div>
   </section>
 
-  <section class="sec band" id="experience">
+  <section class="sec" id="experience">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Experience · Education</p>
@@ -535,16 +454,18 @@ a{color:inherit}
         <li class="job">
           <p class="when">2026 — Now</p>
           <div>
-            <h3>Software Developer, in-house<span class="at">Kraft-paper trading firm · Mumbai</span></h3>
+            <h3>Software Developer, in-house<span class="at">Trading firm · Mumbai</span></h3>
             <p>I design, build and run the software the business works on, used every day by staff in a Mumbai and a Gujarat office.</p>
             <ul class="pts">
-              <li>Built the order system: a customer's WhatsApp message becomes a filled order, and the mill's purchase order goes out as a PDF.</li>
-              <li>Automated Tally: a mill's bill becomes a purchase and its matching sales bill in one click, with GST, TDS and stock lines.</li>
-              <li>Wrote the engine that reads mill invoices from e-mail and fills them onto the right order, checked against each bill's printed totals.</li>
+              <li>Built the order system: a customer's WhatsApp message becomes a filled order, and the supplier's purchase order goes out as a PDF.</li>
+              <li>Automated Tally: a supplier's bill becomes a purchase and its matching sales bill in one click, with GST, TDS and stock lines.</li>
+              <li>Wrote the engine that reads supplier invoices from e-mail and fills them onto the right order, checked against each bill's printed totals.</li>
               <li>Built collections: a due list by payment terms, party statements, and payment advices e-mailed straight from Tally.</li>
               <li>Run it on the firm's own server, with hourly off-site backups and a test suite before every change.</li>
             </ul>
             <ul class="tags"><li>Python</li><li>Django</li><li>TallyPrime XML</li><li>TDL</li><li>SQLite</li><li>Local LLMs</li></ul>
+            <a class="more" href="hawa-pro.html" style="margin-top:18px">See the project
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </li>
         <li class="job">
@@ -634,34 +555,6 @@ a{color:inherit}
     catch (e) { pick(); }
   });
 
-  // the hero demo: each message line lights, its row lands in the order, then the three steps tick
-  var lines = Array.prototype.slice.call(document.querySelectorAll("#bubble span"));
-  var rows = Array.prototype.slice.call(document.querySelectorAll(".tbl tr.row"));
-  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
-  var total = document.getElementById("total");
-  var amounts = [3, 2, 4, 3];
-  function rupees(n){ return String(n); }   // the total counts rolls
-  var btn = document.getElementById("pause");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { btn.hidden = true; return; }
-
-  // timeline: line 0 (greeting), lines 1-4 -> rows 0-3, lines 5-6 (rates, delivery), chips 0-2, hold
-  var plan = [];
-  plan.push(function(){ reset(); });
-  plan.push(function(){ light(0); });
-  for (var k = 0; k < 4; k++) (function(k){ plan.push(function(){ light(k + 1); rows[k].classList.remove("hide"); total.textContent = rupees(amounts.slice(0, k + 1).reduce(function(a, b){ return a + b; }, 0)); }); })(k);
-  plan.push(function(){ light(5); }); plan.push(function(){ light(6); });
-  for (var c = 0; c < 3; c++) (function(c){ plan.push(function(){ light(-1); chips[c].classList.add("on"); }); })(c);
-  var delays = [700, 800, 900, 900, 900, 900, 800, 800, 800, 800, 3600];
-  var i = 0, timer = null, paused = false;
-  function light(n){ lines.forEach(function(l, j){ l.classList.toggle("on", j === n); }); }
-  function reset(){ light(-1); rows.forEach(function(r){ r.classList.add("hide"); }); chips.forEach(function(ch){ ch.classList.remove("on"); }); total.textContent = rupees(0); }
-  function tick(){ plan[i](); var d = delays[i] || 700; i = (i + 1) % plan.length; timer = setTimeout(tick, d); }
-  btn.addEventListener("click", function(){
-    paused = !paused; btn.setAttribute("aria-pressed", String(paused)); btn.textContent = paused ? "Play" : "Pause";
-    if (paused) { clearTimeout(timer); light(-1); rows.forEach(function(r){ r.classList.remove("hide"); }); chips.forEach(function(ch){ ch.classList.add("on"); }); total.textContent = rupees(12); }
-    else { i = 0; tick(); }
-  });
-  timer = setTimeout(tick, 1400);
 })();
 </script>
 
